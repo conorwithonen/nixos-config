@@ -240,7 +240,7 @@ in {
       name = "default";
       isDefault = true;
      	settings = {
-     	  "browser.startup.homepage"      = "https://wiki.conorwithonen.com";
+     	  "browser.startup.homepage"      = "about:blank";
         "extensions.autoDisableScopes" = 0;
 
         # Dark UI + dark content
