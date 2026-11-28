@@ -1,4 +1,4 @@
-{  config, pkgs, inputs, currentSystemUsername, ...}:
+{  pkgs, inputs, currentSystemUsername, ...}:
 let
   gnome_accent_color = "yellow";
   handy = inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.default;

@@ -34,10 +34,4 @@
   environment.systemPackages = with pkgs; [
     # cachix
   ];
-  homebrew = {
-    enable = true;
-    brews = [];
-    casks = [];
-    taps = [];
-  };
 }
