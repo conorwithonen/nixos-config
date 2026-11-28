@@ -91,7 +91,11 @@ in {
     pkgs.jujutsu
     pkgs.terraform-ls
     pkgs.zed-editor
-  ];
+  ] ++ (if isLinux then [
+        pkgs.age
+    pkgs.gnupg
+    pkgs.pinentry-curses # or pinentry-gtk2 / pinentry-qt
+  ] else []);
   #---------------------------------------------------------------------
   # Env vars and dotfiles
   #---------------------------------------------------------------------
@@ -144,6 +148,9 @@ in {
   #---------------------------------------------------------------------
   # Programs
   #---------------------------------------------------------------------
+
+  programs.gpg.enable = !isDarwin;
+
   programs.zed-editor = {
     enable = true;
   };
