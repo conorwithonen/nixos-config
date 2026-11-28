@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ pkgs, currentSystemUsername, ... }:
 {
   users.users.${currentSystemUsername} = {
     home = "/Users/${currentSystemUsername}";
