@@ -24,6 +24,7 @@
       telescope-nvim
       plenary-nvim
       lualine-nvim
+      gitsigns-nvim
       nvim-web-devicons # Required for statusline icons
     ];
 

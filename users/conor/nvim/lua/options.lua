@@ -8,6 +8,7 @@ o.expandtab = true
 o.shiftwidth = 2
 o.tabstop = 2
 o.signcolumn = "yes"
+o.updatetime = 100
 o.undofile = true
 o.termguicolors = true
 o.clipboard = "unnamedplus"
