@@ -23,6 +23,8 @@
       ]))
       telescope-nvim
       plenary-nvim
+      lualine-nvim
+      nvim-web-devicons # Required for statusline icons
     ];
 
     # Available on nvim's PATH only (not globally)
