@@ -58,6 +58,7 @@
           obsidian = unstable.obsidian;
           starship = unstable.starship;
           yazi = unstable.yazi;
+          jujutsu = unstable.jujutsu;
 
         })
         inputs.nix-firefox-addons.overlays.default

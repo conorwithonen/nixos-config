@@ -1,0 +1,53 @@
+#---------------------------------------------------------------------------
+# Prompt
+#---------------------------------------------------------------------------
+# Kanagawabones Truecolor Palette
+KB_FG="\[\e[38;2;221;216;187m\]"
+KB_GRAY="\[\e[38;2;73;73;94m\]"
+KB_RED="\[\e[38;2;228;106;120m\]"
+KB_GREEN="\[\e[38;2;152;188;109m\]"
+KB_YELLOW="\[\e[38;2;229;194;131m\]"
+KB_BLUE="\[\e[38;2;126;179;201m\]"
+KB_MAGENTA="\[\e[38;2;149;127;184m\]"
+KB_RESET="\[\e[0m\]"
+
+# Example PS1: user@host in green, directory in blue, prompt symbol in yellow
+export PS1="${KB_GREEN}\u@\h ${KB_BLUE}\w ${KB_YELLOW}\$${KB_RESET} "
+RED="\033[0;31m"
+BROWN="\033[0;33m"
+GREY="\033[0;97m"
+GREEN="\033[0;32m"
+BLUE="\033[0;34m"
+PS_CLEAR="\033[0m"
+SCREEN_ESC="\033k\033\134"
+
+COLOR1="${KB_BLUE}"
+COLOR2="${KB_BLUE}"
+P="\$"
+
+prompt_simple() {
+    unset PROMPT_COMMAND
+    PS1="\W\$(parse_git_branch) → "
+    PS2="> "
+}
+
+prompt_compact() {
+    unset PROMPT_COMMAND
+    PS1="${COLOR1}${P}${PS_CLEAR} "
+    PS2="> "
+}
+
+prompt_color() {
+    PS1="${KB_GREEN}\W\$(parse_git_branch) → ${GREY}"
+    PS2="\033[33;1mcontinue \033[0m\033[1m> "
+}
+
+parse_git_branch() {
+    [ -d .git ] || return 1
+    git symbolic-ref HEAD 2> /dev/null | sed 's#\(.*\)\/\([^\/]*\)$# \2#'
+}
+
+# Set default prompt if interactive
+test -n "$PS1" &&
+prompt_color
+

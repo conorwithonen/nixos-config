@@ -1,4 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
+palette = "kanagawa_wave"
 
 # Inserts a blank line between shell prompts
 add_newline = false
@@ -9,33 +10,67 @@ $hostname\
 $localip\
 $directory\
 $vcs\
-$fill$python${custom.aws_session}$time\
-\n$character"""
+$character"""
+
+right_format = """$python${custom.aws_session}$time"""
+
+[palettes.kanagawa_wave]
+bg = "#1F1F28"
+fg = "#DCD7BA"
+black = "#16161D"
+red = "#C34043"
+green = "#76946A"
+yellow = "#C0A36E"
+blue = "#7E9CD8"
+purple = "#957FB8"
+cyan = "#6A9589"
+white = "#C8C093"
+bright_black = "#727169"
+bright_red = "#E82424"
+bright_green = "#98BB6C"
+bright_yellow = "#E6C384"
+bright_blue = "#7FB4CA"
+bright_purple = "#938AA9"
+bright_cyan = "#7AA89F"
+bright_white = "#DCD7BA"
 
 [vcs]
-jj_modules = "$jj_bookmark$jj_change$jj_metrics$jj_status"
+order = [ "jj", "git" ]
+jj_modules = "$jj_bookmark$jj_change$jj_status"
 git_modules = "$git_branch$git_commit$git_state$git_metrics$git_status"
-order = [
-    "jj",
-    "git"
-]
+
+[jj_bookmark]
+disabled = false
+style = 'bold purple'
+ignore_names = ["main", "master"]
+
 
 [jj_change]
-format = "($change:$commit) "
-# j_modules = '${0:"$jj_bookmark$jj_change$jj_metrics$jj_status"}'
+prefix_style = 'bold purple'
+suffix_style = 'dimmed bright_green'
+format = '[$change_prefix]($prefix_style)[$change_suffix]($suffix_style)([/$change_offset]($change_offset_style)):[$commit_prefix]($prefix_style)[$commit_suffix]($suffix_style) '
 
 [jj_metrics]
-added_style = 'bold blue'
+added_style = 'bold bright_green'
 format = '[+$added]($added_style)/[-$deleted]($deleted_style) '
 
+# [git_branch]
+# style = 'bold yellow'
+
+[git_commit]
+style = 'bold bright_green'
+only_detached = false
+
+
 [directory]
+style = 'bold cyan'
 truncation_length = 4
 truncate_to_repo = true
 
 [character]
-success_symbol = '[ ->](bold green) '
-error_symbol = '[ ->](bold red) '
-vimcmd_symbol = "[ ->](bold green)"
+success_symbol = '[->](green) '
+error_symbol = '[❯](bright_red) '
+vimcmd_symbol = "[❯](green)"
 
 [python]
 format = '(\([$virtualenv]($style)\) )'
@@ -45,18 +80,18 @@ detect_extensions = []
 # Profile, cloud, and login time are one segment. $duration stays empty for aws login,
 # and putting it in this format prints "[]".
 [aws]
-disabled = true
+disabled = false
 
-# [custom.aws_session]
-# description = "Cloud, profile, and aws login time"
-# when = true
-# shell = ["zsh", "-f"]
-# use_stdin = true
-# command = '. /Users/conor.manning/dotfiles/bin/aws-login-remaining.zsh'
-# # Nerd-font cloud is one cell wide. The emoji cloud is two cells in the terminal
-# # and one cell to Starship, so $fill wraps and leaves a blank line above ->.
-# format = '([  $output ]($style))'
-# style = "bold yellow"
+[custom.aws_session]
+description = "Cloud, profile, and aws login time"
+when = true
+shell = ["zsh", "-f"]
+use_stdin = true
+command = '. /home/conor/dotfiles/bin/aws-login-remaining.zsh'
+# Nerd-font cloud is one cell wide. The emoji cloud is two cells in the terminal
+# and one cell to Starship, so $fill wraps and leaves a blank line above ->.
+format = '([  $output ]($style))'
+style = "bold yellow"
 
 [fill]
 symbol = ' '
@@ -67,3 +102,7 @@ time_format = "%R"
 utc_time_offset = "local"
 style = "bg:color_bg1"
 format = '[[  $time ](fg:color_fg0 bg:color_bg1)]($style)'
+
+[line_break]
+disabled = true
+
