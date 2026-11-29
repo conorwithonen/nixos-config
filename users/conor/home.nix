@@ -154,7 +154,6 @@ in {
   programs.zed-editor = {
     enable = true;
   };
-  programs.starship.enable = true;
 
   programs.jujutsu = {
     enable = true;
@@ -205,6 +204,14 @@ in {
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+  };
+
+  programs.bash = {
+    enable = true;
+    shellOptions = [];
+    historyControl = [ "ignoredups" "ignorespace" ];
+    initExtra = builtins.readFile ./bashrc;
+    shellAliases = shellAliases;
   };
 
   programs.zsh = {
