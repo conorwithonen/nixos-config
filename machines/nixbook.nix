@@ -94,6 +94,7 @@
     syncthing
     docker-compose
     pkgs.cargo
+    pkgs.xclip
     pkgs.rustc
     pkgs.clamav
     pkgs.mixxx
