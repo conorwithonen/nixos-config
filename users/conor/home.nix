@@ -92,9 +92,9 @@ in {
     pkgs.terraform-ls
     pkgs.zed-editor
   ] ++ (if isLinux then [
-        pkgs.age
+    pkgs.age
     pkgs.gnupg
-    pkgs.pinentry-curses # or pinentry-gtk2 / pinentry-qt
+    pkgs.pinentry-curses
   ] else []);
   #---------------------------------------------------------------------
   # Env vars and dotfiles
