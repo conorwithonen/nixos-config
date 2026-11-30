@@ -23,6 +23,7 @@ let
     gshowf = "git show --name-only";
     sshconfig = "vim ~/.ssh/config";
     list-hardware-keys = "ykman fido credentials list";
+    get-age-from-yk = "age-plugin-yubikey --identity >> ~/.config/sops/age/keys.txt";
 
   } // (if isLinux then {
     # Two decades of using a Mac has made this such a strong memory
@@ -73,11 +74,12 @@ in {
     inputs.hunk.packages.${pkgs.stdenv.hostPlatform.system}.hunk
     pkgs.fzf
     pkgs.yubikey-manager
+    pkgs.age
+    pkgs.age-plugin-yubikey
+    pkgs.ssh-to-age
     pkgs.fd
     pkgs.ripgrep
     pkgs.sops
-    pkgs.age
-    pkgs.ssh-to-age
     pkgs.bat
     pkgs.yazi
     pkgs.obsidian

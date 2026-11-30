@@ -34,6 +34,9 @@
     networkmanager.enable = true;
   };
 
+  # Yubikey stuff
+  services.pcscd.enable = true;
+
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
