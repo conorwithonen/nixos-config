@@ -24,3 +24,34 @@ map("n", "dp", function()
   if vim.wo.diff then vim.cmd.normal({ "dp", bang = true }) else gs.reset_hunk() end
 end, { desc = "Reset hunk" })
 map("n", "dO", gs.stage_hunk, { desc = "Stage/unstage hunk" })
+
+-- Zed import (claude)
+-- From Zed
+map("n", "<leader>fr", tb.oldfiles, { desc = "Recent files" })
+map("n", "<leader>d", tb.diagnostics, { desc = "Diagnostics" })
+map("n", "<leader>o", function()
+  tb.buffers({ initial_mode = "normal", sort_mru = true, ignore_current_buffer = true })
+end, { desc = "Switch buffer" })
+map("n", "<leader>b", function() gs.blame() end, { desc = "Git blame" })
+map("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end, { desc = "Format" })
+map("n", "<leader>e", "<cmd>Lexplore<CR>", { desc = "File explorer" })
+map("n", "<leader>c", "<cmd>bprevious | bdelete #<CR>", { desc = "Close buffer" })
+map("n", "++", "<cmd>write<CR>", { desc = "Save" })
+
+-- Comments use the built-in gc operator, so remap = true is required
+map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment" })
+map("x", "<leader>/", "gc", { remap = true, desc = "Toggle comment" })
+map("n", "gb", "gcc", { remap = true, desc = "Toggle comment" })
+map("x", "gb", "gc", { remap = true, desc = "Toggle comment" })
+
+-- Move selected lines
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move lines down" })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move lines up" })
+
+-- Buffers and windows
+map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Prev buffer" })
+map("n", "<C-h>", "<C-w>h")
+map("n", "<C-j>", "<C-w>j")
+map("n", "<C-k>", "<C-w>k")
+map("n", "<C-l>", "<C-w>l")
