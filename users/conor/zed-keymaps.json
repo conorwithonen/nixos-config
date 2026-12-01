@@ -11,7 +11,9 @@
     "bindings": {
       // "shift shift": "file_finder::Toggle"
       "ctrl-r": "projects::OpenRecent",
-      "space f f": "file_finder::Toggle"
+      "space f f": "file_finder::Toggle",
+      "space f g": "text_finder::Toggle",
+      "space g s": "git::Diff"
     }
   },
   {

@@ -9,8 +9,24 @@
 
   # Desktop apps. Shared apps are in users/conor/darwin.nix.
   homebrew = {
-    brews = [];
-    casks = [];
     taps = [];
+    brews = [
+      "lnav"
+      "mongosh"
+      "mongodb-atlas-cli"
+      "nvm"
+      "shellcheck"
+      "ssh-copy-id"
+      "telnet"
+      "tfenv"
+      "watch"
+      "wget"
+      "cloudflare/cloudflare/cf-terraforming"
+      "mongodb/brew/mongodb-database-tools"
+    ];
+    casks = [
+      "dbeaver-community"
+      "aerospace"
+    ];
   };
 }

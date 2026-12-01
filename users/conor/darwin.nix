@@ -10,8 +10,17 @@
   # Apps every Mac gets. Machine-specific apps are in machines/*.nix.
   homebrew = {
     enable = true;
-    casks  = [];
-    brews = [];
+    taps = [
+      "hashicorp/tap"
+    ];
+    brews = [
+      "tfenv"
+    ];
+    casks  = [
+      "ghostty"
+      "zed"
+      "bitwarden"
+    ];
   };
 
 
