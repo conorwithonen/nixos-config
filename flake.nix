@@ -72,7 +72,7 @@
        system = "x86_64-linux";
        user = "conor";
     };
-    darwinConfigurations.work-machbook-pro = mkSystem "work-machbook-pro" {
+    darwinConfigurations.work-macbook-pro = mkSystem "work-macbook-pro" {
           system = "aarch64-darwin";
           user   = "conor";
           username = "conor.manning";

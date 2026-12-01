@@ -16,6 +16,29 @@
     '';
   };
 
+  # nix.enable = false means nix.gc.* / nix.optimise.* are unavailable, so we
+  # run GC ourselves via launchd. Runs weekly (Sunday 03:00); if the Mac is
+  # asleep, launchd runs it on wake. Deleting old generations also removes old
+  # darwin-rebuild/home-manager generations, so keep the window reasonable.
+  launchd.daemons.nix-gc = {
+    command = "/nix/var/nix/profiles/default/bin/nix-collect-garbage --delete-older-than 7d";
+    serviceConfig = {
+      RunAtLoad = false;
+      StartCalendarInterval = [ { Weekday = 0; Hour = 3; Minute = 0; } ];
+      StandardOutPath = "/var/log/nix-gc.log";
+      StandardErrorPath = "/var/log/nix-gc.log";
+    };
+  };
+  launchd.daemons.nix-optimise = {
+    command = "/nix/var/nix/profiles/default/bin/nix store optimise";
+    serviceConfig = {
+      RunAtLoad = false;
+      StartCalendarInterval = [ { Weekday = 0; Hour = 4; Minute = 0; } ];
+      StandardOutPath = "/var/log/nix-optimise.log";
+      StandardErrorPath = "/var/log/nix-optimise.log";
+    };
+  };
+
   # zsh is the default shell on Mac and we want to make sure that we're
   # configuring the rc correctly with nix-darwin paths.
   programs.zsh.enable = true;

@@ -69,8 +69,8 @@ truncate_to_repo = true
 
 [character]
 success_symbol = '[->](green) '
-error_symbol = '[❯](bright_red) '
-vimcmd_symbol = "[❯](green)"
+error_symbol = '[->](bright_red) '
+vimcmd_symbol = "[->](green)"
 
 [python]
 format = '(\([$virtualenv]($style)\) )'

@@ -9,6 +9,8 @@ let
   username = "conor";
 
   shellAliases = {
+    rebuild = "task -d ~/nixos-config switch";
+    nixclean = "task -d ~/nixos-config clean";
     ".." = "cd ..";
     "..." = "cd ../..";
     "...." = "cd ../../..";
@@ -77,6 +79,7 @@ in {
     pkgs.age
     pkgs.age-plugin-yubikey
     pkgs.ssh-to-age
+    pkgs.openssh
     pkgs.fd
     pkgs.ripgrep
     pkgs.sops
@@ -89,11 +92,16 @@ in {
     pkgs.starship
     pkgs.terraform
     pkgs.ijq
+    pkgs.jq
     pkgs.ansible
     pkgs.jujutsu
     pkgs.terraform-ls
-    pkgs.zed-editor
+    pkgs.jetbrains-mono
+    pkgs.monaspace
+    pkgs.nerd-fonts.symbols-only
+    pkgs.awscli2
   ] ++ (if isLinux then [
+    pkgs.zed-editor
     pkgs.age
     pkgs.gnupg
     pkgs.pinentry-curses
@@ -107,6 +115,8 @@ in {
     "$HOME/.cargo/bin"
   ] ++ (if isDarwin then [
     "/opt/homebrew/bin"
+    # The Ghostty cask doesn't link a `ghostty` binary onto PATH.
+    "/Applications/Ghostty.app/Contents/MacOS"
   ] else []);
 
 
@@ -119,7 +129,7 @@ in {
     VISUAL = "nvim";
     # TODO: Fix prompt sourcing with dotfiles
     DOTFILES = "$HOME/dotfiles";
-    BITWARDEN_SSH_AUTH_SOCK = "/custom/path/to/bitwarden.sock";
+    # BITWARDEN_SSH_AUTH_SOCK = "/custom/path/to/bitwarden.sock";
     SSH_AUTH_SOCK = "$HOME/.bitwarden-ssh-agent.sock";
 
   } // (if isDarwin then {
@@ -132,7 +142,7 @@ in {
     configFile = {
       "jj/config.toml".text = builtins.readFile ./jj-config.toml;
       "jj/conf.d/personal.toml".text = builtins.readFile ./jj-personal.toml;
-      "jj/conf.d/work.toml".text = builtins.readFile ./jj-work.toml;
+      # "jj/conf.d/work.toml".text = builtins.readFile ./jj-work.toml;
       "zsh/functions.sh".text = builtins.readFile ./functions.sh;
       "starship.toml".text = builtins.readFile ./starship.toml;
       "zed/settings.json".text = builtins.readFile ./zed-settings.json;
@@ -155,7 +165,11 @@ in {
 
   programs.zed-editor = {
     enable = true;
+    # On macOS Zed is installed via the Homebrew cask; only manage config here.
+    package = if isDarwin then null else pkgs.zed-editor;
   };
+
+  fonts.fontconfig.enable = lib.mkIf isLinux true;
 
   programs.jujutsu = {
     enable = true;
@@ -167,7 +181,11 @@ in {
     profiles.default.isDefault = true;
   };
   # Email
-  accounts.email.accounts = {
+  # Personal mail accounts are disabled on the work Mac. This also keeps
+  # home-manager from generating `sendemail.*` entries in the git config.
+  accounts.email.accounts = lib.mapAttrs (_: account: account // {
+    enable = currentSystemName != "work-macbook-pro";
+  }) {
     # TODO: Better password setup
     "conor@conormanning.com" = {
       primary = true;
@@ -231,8 +249,6 @@ in {
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Conor Manning";
-      user.email = "conormanning13@gmail.com";
       branch.autosetuprebase = "always";
       color.ui = true;
       core.askPass = ""; # needs to be empty to use terminal for ask pass
@@ -243,6 +259,11 @@ in {
         unstage = "reset HEAD --";
         last = "log -1 HEAD";
       };
+    } // lib.optionalAttrs (currentSystemName != "work-macbook-pro") {
+      # Personal identity is only tracked on personal machines. On the work
+      # Mac, identity comes from untracked ~/.gitconfig (includeIf -> ~/.gitconfig-work).
+      user.name = "Conor Manning";
+      user.email = "conormanning13@gmail.com";
     };
   };
 

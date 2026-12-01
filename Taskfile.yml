@@ -13,9 +13,12 @@ tasks:
       - task -l
     silent: true
   switch:
-    desc: Switch to stable setup
+    desc: Rebuild and switch (NixOS or nix-darwin, depending on OS)
     cmds:
-      - nixos-rebuild switch --sudo --flake path:.#nixbook
+      - cmd: nixos-rebuild switch --sudo --flake path:.#nixbook
+        platforms: [linux]
+      - cmd: sudo darwin-rebuild switch --flake path:.#work-macbook-pro
+        platforms: [darwin]
   switch-test:
     desc: Switch to new setup
     cmds:
@@ -29,7 +32,13 @@ tasks:
     cmds:
       - sops edit users/conor/secrets.enc.yaml
   clean:
-    desc: Cleans older nixos generations
+    desc: Clean old generations and garbage collect the store
     cmds:
-      - sudo nix-collect-garbage -d
-      - sudo /run/current-system/bin/switch-to-configuration boot
+      - cmd: sudo nix-collect-garbage -d
+        platforms: [linux]
+      - cmd: sudo /run/current-system/bin/switch-to-configuration boot
+        platforms: [linux]
+      - cmd: sudo nix-collect-garbage -d
+        platforms: [darwin]
+      - cmd: sudo nix store optimise
+        platforms: [darwin]

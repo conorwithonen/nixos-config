@@ -41,7 +41,7 @@
       "int" : 0
     },
     "appSpecs" : {
-      "string" : "[{\"otherAppOperation\":1,\"name\":\"Message Apps\",\"id\":23,\"shortcut\":{\"keyCode\":46,\"modifierFlags\":524288},\"wake\":true,\"isGroup\":true,\"children\":[{\"y\":\"0\",\"w\":\"1728\",\"display\":0,\"id\":133,\"h\":\"542\",\"title\":\"Eu1gV63JDiNNMH3cLsKh9FDe9g0oYk0jHX65kIIh8Mwfx7SwSBi35OD1AV9uA8uYScXhzgOe\",\"x\":\"0\",\"displayFrame\":[[0,0],[1728,1117]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":10,\"bundleId\":\"com.microsoft.teams2\"},{\"y\":\"542\",\"w\":\"1728\",\"display\":0,\"id\":134,\"h\":\"542\",\"title\":\"eJ2umPITRiWk0GB2F2y4gYWvkeqggRy76Nin9NHRhAGPQf4MJQ9dykeAQoPY9IGJ\\\/1PPeMSaN4froQaN5A23C4J9m1o8\",\"x\":\"0\",\"displayFrame\":[[0,0],[1728,1117]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":11,\"bundleId\":\"com.tinyspeck.slackmacgap\"}],\"loc\":0,\"bringToFront\":true},{\"otherAppOperation\":1,\"name\":\"Notes Left\",\"id\":36,\"shortcut\":{\"keyCode\":45,\"modifierFlags\":524288},\"isGroup\":true,\"children\":[{\"y\":\"-304\",\"w\":\"1080\",\"display\":0,\"id\":24,\"h\":\"1890\",\"title\":\"BWh\\\/35zIFLkyITJaFwqVv0LQ9KC7jQlW9JWgxijysaBXQTJApO8CeGYOY8PqwNc6VeMdi6nE0JrW0IAwqZ4EptF6GX3nSbc5kWDyoH0zZGxjjCpvDQ==\",\"x\":\"-1080\",\"displayFrame\":[[-1080,-304],[1080,1920]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":2,\"bundleId\":\"md.obsidian\"}],\"loc\":0,\"launchApps\":true,\"bringToFront\":true},{\"otherAppOperation\":1,\"name\":\"Browser Main\",\"id\":47,\"shortcut\":{\"keyCode\":11,\"modifierFlags\":524288},\"isGroup\":true,\"children\":[{\"y\":\"0\",\"w\":\"1920\",\"display\":0,\"id\":37,\"h\":\"1050\",\"title\":\"G2t\\\/H6d3GJIKcX7201cH4NEC94LYaGOmy3FLAQXkr+PwlxNcZWkfNMw=\",\"x\":\"0\",\"displayFrame\":[[0,0],[1920,1080]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":2,\"bundleId\":\"org.mozilla.firefox\"}],\"loc\":0,\"launchApps\":true,\"bringToFront\":true},{\"otherAppOperation\":1,\"name\":\"Coding\",\"id\":58,\"shortcut\":{\"keyCode\":8,\"modifierFlags\":524288},\"isGroup\":true,\"children\":[{\"y\":\"0\",\"w\":\"1920\",\"display\":0,\"id\":130,\"h\":\"1050\",\"title\":\"itvwvzoP9+cv0Qmhq2bHxxbZvvYoEG67KkXCjZx80X\\\/u2EzyBLWadEccvqcqqmS8LgvKnXmqO558pSJXVkNdYE5d3yWeJOFg0wrSfUKf\",\"x\":\"0\",\"displayFrame\":[[0,0],[1920,1080]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":2,\"bundleId\":\"dev.zed.Zed\"}],\"loc\":0,\"launchApps\":true,\"bringToFront\":true},{\"otherAppOperation\":1,\"name\":\"Terminal\",\"id\":73,\"shortcut\":{\"keyCode\":17,\"modifierFlags\":524288},\"isGroup\":true,\"children\":[{\"id\":95,\"loc\":9,\"w\":\"1728\",\"h\":\"945\",\"x\":\"96\",\"windowAction\":2,\"title\":\"2gyvi4ZfqyvHOkn1q02PXUSxVT1v75YwgtvC3Pc=\",\"display\":2,\"bundleId\":\"com.mitchellh.ghostty\",\"titleMatching\":1,\"y\":\"53\",\"displayFrame\":[[0,0],[1920,1080]],\"otherAppOperation\":1}],\"loc\":0,\"launchApps\":true,\"bringToFront\":true},{\"otherAppOperation\":1,\"name\":\"Email \\\/ Calendar\",\"id\":127,\"shortcut\":{\"keyCode\":14,\"modifierFlags\":524288},\"isGroup\":true,\"children\":[{\"y\":\"0\",\"w\":\"1920\",\"display\":2,\"id\":111,\"h\":\"1050\",\"title\":\"UIA4nWOuHhNtXgTqGUaBfJzXwqAiva60+VCVmq\\\/jhLdlSZKKsaHIW6AUGzRfKlg+jxoS55SKHpc7+GkxEg==\",\"x\":\"0\",\"displayFrame\":[[0,0],[1920,1080]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":2,\"bundleId\":\"com.microsoft.Outlook\"}],\"loc\":0,\"launchApps\":true,\"bringToFront\":true},{\"bringToFront\":true,\"otherAppOperation\":1,\"id\":224,\"name\":\"Messages Apps Laptop\",\"shortcut\":{\"keyCode\":43,\"modifierFlags\":524288},\"disconnectedDisplayID\":\"1D6D2619-C21C-40C8-9960-F04F31C1A4E4\",\"children\":[{\"y\":\"0\",\"w\":\"1728\",\"display\":0,\"id\":229,\"h\":\"542\",\"title\":\"3MSH9nunX7ULiuyxhOs+Ybik3IJKw9U8gODHlTAmlxTdtWf5Rq\\\/moR0DkAL3CIFLEj5HvMJy\",\"x\":\"0\",\"displayFrame\":[[0,0],[1728,1117]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":0,\"bundleId\":\"com.microsoft.teams2\"},{\"y\":\"542\",\"w\":\"1728\",\"display\":0,\"id\":255,\"h\":\"542\",\"title\":\"Ub9Qcmrz7skT9T0wvBCt\\\/dOQ62pyzcTpGXMYob6O3O3pFbN+6bU8b8EqmoMpZ5IQsHe4+yg4Qq8RDxtMXXT8Mfh66UG6\",\"x\":\"0\",\"displayFrame\":[[0,0],[1728,1117]],\"otherAppOperation\":1,\"loc\":9,\"windowAction\":1,\"bundleId\":\"com.tinyspeck.slackmacgap\"}],\"loc\":0,\"isGroup\":true,\"launchApps\":true,\"disconnectedDisplayName\":\"DELL P2422H\"}]"
+      "string" : "[{\"id\":23,\"loc\":0,\"children\":[{\"x\":\"0\",\"loc\":9,\"bundleId\":\"com.microsoft.teams2\",\"title\":\"l\\\/O3C7zpAI0uU\\\/YN3zi9Md3ZxFIp1rdIRcUXT8wjvPKeet1+QqqP\\\/7xD3+eVcANiyfze5bRb\",\"windowAction\":10,\"y\":\"0\",\"otherAppOperation\":1,\"displayFrame\":[[0,0],[1728,1117]],\"h\":\"542\",\"w\":\"1728\",\"display\":0,\"id\":133},{\"x\":\"0\",\"loc\":9,\"bundleId\":\"com.tinyspeck.slackmacgap\",\"title\":\"TViFvHwFpuP9LZH\\\/o\\\/bQ+Kh1qtqzsNYx02H73WWLM5ZZ6Cj3sOhmiaMqdyNJqYsNrw3Rgw3i7U7jxA2FCAE8HEZkoEuX\",\"windowAction\":11,\"y\":\"542\",\"otherAppOperation\":1,\"displayFrame\":[[0,0],[1728,1117]],\"h\":\"542\",\"w\":\"1728\",\"display\":0,\"id\":134}],\"isGroup\":true,\"otherAppOperation\":1,\"bringToFront\":true,\"shortcut\":{\"keyCode\":46,\"modifierFlags\":524288},\"wake\":true,\"name\":\"Message Apps\"},{\"id\":36,\"loc\":0,\"children\":[{\"x\":\"-1080\",\"loc\":9,\"bundleId\":\"md.obsidian\",\"title\":\"Dbq5CpMqG9HUf9xxADkmJkPXoDBeUJKx1ISih7ADLwQuSUk\\\/I0AFlX6xJGFuGSTojBNuSh7UZ11kP7J63J9za8njBRCIvOsmWs2qte10pSM8k\\\/P1Dg==\",\"windowAction\":2,\"y\":\"-304\",\"otherAppOperation\":1,\"displayFrame\":[[-1080,-304],[1080,1920]],\"h\":\"1890\",\"w\":\"1080\",\"display\":0,\"id\":24}],\"isGroup\":true,\"otherAppOperation\":1,\"launchApps\":true,\"shortcut\":{\"keyCode\":45,\"modifierFlags\":524288},\"bringToFront\":true,\"name\":\"Notes Left\"},{\"id\":47,\"loc\":0,\"children\":[{\"x\":\"0\",\"loc\":9,\"bundleId\":\"org.mozilla.firefox\",\"title\":\"rQcXQ4CE5OiwIgiWfRL1z7QYNtfS3i8Gk82XB293PjI0DvNXYrZ9yXw=\",\"windowAction\":2,\"y\":\"0\",\"otherAppOperation\":1,\"displayFrame\":[[0,0],[1920,1080]],\"h\":\"1050\",\"w\":\"1920\",\"display\":0,\"id\":37}],\"isGroup\":true,\"otherAppOperation\":1,\"launchApps\":true,\"shortcut\":{\"keyCode\":11,\"modifierFlags\":524288},\"bringToFront\":true,\"name\":\"Browser Main\"},{\"id\":58,\"loc\":0,\"children\":[{\"x\":\"0\",\"loc\":9,\"bundleId\":\"dev.zed.Zed\",\"title\":\"6XRwPniIkTk3fKPi4pRLFs4Inf3CLJdXC4oTT4xof+wKq2IcVpvOPv+0CvwMB9Yaz7MGUSI5iCSXw842oASiIfc5mq6pui5svhdrrK5i\",\"windowAction\":2,\"y\":\"0\",\"otherAppOperation\":1,\"displayFrame\":[[0,0],[1920,1080]],\"h\":\"1050\",\"w\":\"1920\",\"display\":0,\"id\":130}],\"isGroup\":true,\"otherAppOperation\":1,\"launchApps\":true,\"shortcut\":{\"keyCode\":8,\"modifierFlags\":524288},\"bringToFront\":true,\"name\":\"Coding\"},{\"id\":73,\"loc\":0,\"children\":[{\"x\":\"0\",\"loc\":9,\"bundleId\":\"com.superlogical.rex\",\"title\":\"G\\\/1CgOA768vEKAgZAFmWbo5IqTS6ytMtovuGhTXwi5n4F3FNPCR76hQmVUpExLKIW9JL7p+hVuzzRWEZ1Z4=\",\"windowAction\":2,\"y\":\"0\",\"displayFrame\":[[0,0],[1920,1080]],\"h\":\"1050\",\"w\":\"1920\",\"display\":2,\"id\":259}],\"isGroup\":true,\"otherAppOperation\":1,\"launchApps\":true,\"shortcut\":{\"keyCode\":17,\"modifierFlags\":524288},\"bringToFront\":true,\"name\":\"Terminal\"},{\"id\":127,\"loc\":0,\"children\":[{\"x\":\"0\",\"loc\":9,\"bundleId\":\"com.microsoft.Outlook\",\"title\":\"HtYH8FCGo7V\\\/UmtAmVvqe5hjrtY7SQgAnS+J5fbcz77g2XGrgQs2s3Vrzy++tffpslmX9C\\\/Y2vyoEJ2Ukg==\",\"windowAction\":2,\"y\":\"0\",\"otherAppOperation\":1,\"displayFrame\":[[0,0],[1920,1080]],\"h\":\"1050\",\"w\":\"1920\",\"display\":2,\"id\":111}],\"isGroup\":true,\"otherAppOperation\":1,\"launchApps\":true,\"shortcut\":{\"keyCode\":14,\"modifierFlags\":524288},\"bringToFront\":true,\"name\":\"Email \\\/ Calendar\"}]"
     },
     "applyGapToEdges" : {
       "int" : 0
@@ -83,7 +83,7 @@
       "int" : 0
     },
     "contextMenuShortcut" : {
-
+      "string" : "null"
     },
     "cornerSnapAreaSize" : {
       "float" : 20
@@ -179,6 +179,9 @@
       "int" : 3
     },
     "ignoreBehavior" : {
+      "int" : 0
+    },
+    "ignoreDock" : {
       "int" : 0
     },
     "ignoredSnapAreas" : {
@@ -323,7 +326,7 @@
       "int" : 2
     },
     "reticleColor" : {
-      "string" : "{\"alpha\":0.5,\"blue\":0.2,\"red\":0.8,\"green\":0.3}"
+      "string" : "{\"blue\":0.2,\"green\":0.3,\"alpha\":0.5,\"red\":0.8}"
     },
     "reticleDisplayMinDist" : {
       "float" : 0
@@ -341,7 +344,7 @@
       "int" : 35
     },
     "saveLayoutShortcut" : {
-
+      "string" : "null"
     },
     "screenEdgeGapBottom" : {
       "float" : 0
@@ -500,7 +503,7 @@
       "double" : 400
     },
     "togggleTodoShortcut" : {
-
+      "string" : "null"
     },
     "toggleShortcutsShortcut" : {
 
@@ -642,6 +645,6 @@
       "modifierFlags" : 786432
     }
   },
-  "timestamp" : 808699233.914925,
-  "version" : "218"
+  "timestamp" : 817921798.255198,
+  "version" : "232"
 }
