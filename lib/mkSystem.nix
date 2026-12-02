@@ -23,10 +23,8 @@ let
   # NixOS vs nix-darwin functionst
   systemFunc = if darwin then inputs.darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
   home-manager = if darwin then inputs.home-manager.darwinModules else inputs.home-manager.nixosModules;
-  sops-nix = inputs.sops-nix.homeManagerModules.sops;
   sopsSystemModule = if darwin then inputs.sops-nix.darwinModules.sops else inputs.sops-nix.nixosModules.sops;
 
-  inherit (nixpkgs.lib);
 in systemFunc rec {
   inherit system;
 

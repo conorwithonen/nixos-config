@@ -5,6 +5,7 @@
 let
   isDarwin = pkgs.stdenv.isDarwin;
   isLinux = pkgs.stdenv.isLinux;
+  isWorkMachine = lib.strings.hasInfix "work" currentSystemName;
 
   username = "conor";
 
@@ -187,7 +188,7 @@ in {
   # Personal mail accounts are disabled on the work Mac. This also keeps
   # home-manager from generating `sendemail.*` entries in the git config.
   accounts.email.accounts = lib.mapAttrs (_: account: account // {
-    enable = currentSystemName != "work-macbook-pro";
+    enable = !isWorkMachine;
   }) {
     # TODO: Better password setup
     "conor@conormanning.com" = {
@@ -262,9 +263,7 @@ in {
         unstage = "reset HEAD --";
         last = "log -1 HEAD";
       };
-    } // lib.optionalAttrs (currentSystemName != "work-macbook-pro") {
-      # Personal identity is only tracked on personal machines. On the work
-      # Mac, identity comes from untracked ~/.gitconfig (includeIf -> ~/.gitconfig-work).
+    } // lib.optionalAttrs (!isWorkMachine) {
       user.name = "Conor Manning";
       user.email = "conormanning13@gmail.com";
     };
