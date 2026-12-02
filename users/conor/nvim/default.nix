@@ -1,4 +1,21 @@
 { config, pkgs, ... }:
+let
+  telescope-jj-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "telescope-jj.nvim";
+    version = "unstable";
+    src = pkgs.fetchFromGitHub {
+      owner = "zschreur";
+      repo = "telescope-jj.nvim";
+      rev = "0a2a928dc873d98cb8edddef1c9f7c63d4fbbf2d";
+      hash = "sha256-/QGQ+IymArSH9lhEpef8MZ5OKNOxAOJ8oqXeRpG2chA=";
+    };
+    dependencies = with pkgs.vimPlugins; [
+      telescope-nvim
+      plenary-nvim
+    ];
+    nvimSkipModules = [ "telescope-jj.conflicts.test" ];
+  };
+in
 {
   programs.neovim = {
     enable = true;
@@ -11,6 +28,7 @@
     # Plugins come from nixpkgs and are placed on the packpath automatically
     plugins = with pkgs.vimPlugins; [
       kanagawa-nvim
+      telescope-jj-nvim
       (nvim-treesitter.withPlugins (p: [
         p.nix
         p.lua
@@ -26,6 +44,7 @@
       lualine-nvim
       gitsigns-nvim
       nvim-web-devicons # Required for statusline icons
+      markview-nvim
     ];
 
     # Available on nvim's PATH only (not globally)

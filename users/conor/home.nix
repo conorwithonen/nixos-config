@@ -21,6 +21,7 @@ let
     ss = "cd ~/Documents/screenshots";
     vim = "nvim";
     gs = "jj st";
+    dm = "hunk diff main @";
     gshow = "git show";
     gshowf = "git show --name-only";
     sshconfig = "vim ~/.ssh/config";
@@ -172,6 +173,7 @@ in {
 
   fonts.fontconfig.enable = lib.mkIf isLinux true;
 
+  # VCS - JJ
   programs.jujutsu = {
     enable = true;
     # settings = {

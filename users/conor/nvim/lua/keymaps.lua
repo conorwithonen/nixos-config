@@ -1,9 +1,29 @@
 local map = vim.keymap.set
 
+
 -- Telescope
 local tb = require("telescope.builtin")
+pcall(require("telescope").load_extension, "jj")
+
+-- jj repos use the jj pickers, everything else falls back to git
+local function vcs(jj_picker, git_picker)
+  return function()
+    if vim.fs.root(vim.uv.cwd(), ".jj") then
+      vim.cmd("Telescope jj " .. jj_picker)
+    else
+      tb[git_picker]()
+    end
+  end
+end
+
+-- 
+map("n", "<C-p>", vcs("files", "git_files"), { desc = "Files (jj/git)" })
+map("n", "<leader>fc", vcs("diff", "git_status"), { desc = "Changed files (jj/git)" })
+
 map("n", "<leader>ff", tb.find_files, { desc = "Find files" })
-map("n", "<leader>fg", tb.live_grep, { desc = "Live grep" })
+map("n", "<leader>fg", function()
+  tb.live_grep({ glob_pattern = { "!flake.lock" } })
+end, { desc = "Live grep" })
 map("n", "<leader>fb", tb.buffers, { desc = "Buffers" })
 map("n", "<leader>fh", tb.help_tags, { desc = "Help tags" })
 
@@ -55,3 +75,10 @@ map("n", "<C-h>", "<C-w>h")
 map("n", "<C-j>", "<C-w>j")
 map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
+
+-- JJ Helpers
+local jj = require("jj-helpers")
+map("n", "<leader>js", function() jj.float({ "st" }) end, { desc = "jj status" })
+map("n", "<leader>jl", function() jj.float({ "log", "-n", "15" }) end, { desc = "jj log" })
+map("n", "<leader>jd", jj.describe, { desc = "jj describe (one line)" })
+map("n", "<leader>jD", function() jj.float({ "describe" }, { interactive = true }) end, { desc = "jj describe (editor)" })
