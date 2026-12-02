@@ -1,6 +1,6 @@
 { inputs, currentSystemName, ... }:
 
-{ config, lib, pkgs, pkgs-unstable, legacy-dotfiles, hunk, ... }:
+{ config, lib, pkgs, pkgs-unstable, hunk, ... }:
 
 let
   isDarwin = pkgs.stdenv.isDarwin;
@@ -64,7 +64,6 @@ in {
 
   home.file = {
     ".face".source = ./icon.png;
-    "dotfiles".source = "${legacy-dotfiles}";
     "/var/lib/AccountService/icons/${username}/icon.png".source = ./icon.png;
   };
 
@@ -129,9 +128,6 @@ in {
     LC_ALL = "en_US.UTF-8";
     EDITOR = "nvim";
     VISUAL = "nvim";
-    # TODO: Fix prompt sourcing with dotfiles
-    DOTFILES = "$HOME/dotfiles";
-    # BITWARDEN_SSH_AUTH_SOCK = "/custom/path/to/bitwarden.sock";
     SSH_AUTH_SOCK = "$HOME/.bitwarden-ssh-agent.sock";
 
   } // (if isDarwin then {
@@ -146,6 +142,7 @@ in {
       "jj/conf.d/personal.toml".text = builtins.readFile ./jj-personal.toml;
       # "jj/conf.d/work.toml".text = builtins.readFile ./jj-work.toml;
       "zsh/functions.sh".text = builtins.readFile ./functions.sh;
+      "zsh/aws-login-remaining.zsh".text = builtins.readFile ./aws-login-remaining.zsh;
       "starship.toml".text = builtins.readFile ./starship.toml;
       "zed/settings.json".text = builtins.readFile ./zed-settings.json;
       "zed/keymap.json".text = builtins.readFile ./zed-keymaps.json;

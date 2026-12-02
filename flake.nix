@@ -31,10 +31,6 @@
 
     nix-firefox-addons.url = "github:osipog/nix-firefox-addons";
 
-    legacy-dotfiles = {
-      url = "github:conorwithonen/dotfiles";
-      flake = false;
-    };
   };
   outputs = {
     self,
@@ -42,7 +38,6 @@
     nixpkgs-unstable,
     sops-nix,
     home-manager,
-    legacy-dotfiles,
     hunk,
     handy, ... }@inputs:
   let
@@ -64,7 +59,7 @@
         inputs.nix-firefox-addons.overlays.default
       ];
       mkSystem = import ./lib/mkSystem.nix {
-        inherit nixpkgs overlays inputs legacy-dotfiles hunk handy;
+        inherit nixpkgs overlays inputs hunk handy;
       };
   in
   {

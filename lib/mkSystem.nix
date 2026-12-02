@@ -1,7 +1,7 @@
 # This function creates a NixOS system based on our VM setup for a
 # particular architecture.
 # Shamefully ripped from mitchellh
-{ nixpkgs, overlays, inputs, legacy-dotfiles, hunk, handy }:
+{ nixpkgs, overlays, inputs, hunk, handy }:
 
 name:
 {
@@ -38,7 +38,7 @@ in systemFunc rec {
     home-manager.home-manager {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.extraSpecialArgs = { inherit legacy-dotfiles user; };
+      home-manager.extraSpecialArgs = { inherit user; };
       home-manager.backupFileExtension = "backup";
       home-manager.users.${username} = import userHMConfig {
         inputs = inputs;

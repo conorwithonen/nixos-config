@@ -223,22 +223,6 @@
         "type": "github"
       }
     },
-    "legacy-dotfiles": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794865396,
-        "narHash": "sha256-OIgCNRmM/FadgZiA+gRZ0I0UjkUpR7HbzHegkIE0QAE=",
-        "owner": "conorwithonen",
-        "repo": "dotfiles",
-        "rev": "238647dd6190da98a579ad63e557e12f707fb864",
-        "type": "github"
-      },
-      "original": {
-        "owner": "conorwithonen",
-        "repo": "dotfiles",
-        "type": "github"
-      }
-    },
     "nix-firefox-addons": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -342,7 +326,6 @@
         "handy": "handy",
         "home-manager": "home-manager",
         "hunk": "hunk",
-        "legacy-dotfiles": "legacy-dotfiles",
         "nix-firefox-addons": "nix-firefox-addons",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",

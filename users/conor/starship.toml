@@ -87,7 +87,7 @@ description = "Cloud, profile, and aws login time"
 when = true
 shell = ["zsh", "-f"]
 use_stdin = true
-command = '. /home/conor/dotfiles/bin/aws-login-remaining.zsh'
+command = '. ${XDG_CONFIG_HOME}/zsh/aws-login-remaining.zsh'
 # Nerd-font cloud is one cell wide. The emoji cloud is two cells in the terminal
 # and one cell to Starship, so $fill wraps and leaves a blank line above ->.
 format = '([  $output ]($style))'
