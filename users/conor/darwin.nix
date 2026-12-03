@@ -15,6 +15,7 @@
     ];
     brews = [
       "tfenv"
+      "gnupg"
     ];
     casks  = [
       "ghostty"

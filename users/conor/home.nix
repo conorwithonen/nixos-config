@@ -21,8 +21,9 @@ let
     p = "cd ~/projects";
     ss = "cd ~/Documents/screenshots";
     vim = "nvim";
-    gs = "jj st";
-    dm = "hunk diff main @";
+    js = "jj st";
+    jdm = "jj diff --from 'trunk()' --to @";
+    diffmain = "hunk diff main @";
     gshow = "git show";
     gshowf = "git show --name-only";
     sshconfig = "vim ~/.ssh/config";
@@ -30,8 +31,6 @@ let
     get-age-from-yk = "age-plugin-yubikey --identity >> ~/.config/sops/age/keys.txt";
 
   } // (if isLinux then {
-    # Two decades of using a Mac has made this such a strong memory
-    # that I'm just going to keep it consistent.
     pbcopy = "xclip -selection clipboard";
     pbpaste = "xclip -selection clipboard -o";
     zed = "zeditor";
@@ -68,13 +67,19 @@ in {
   };
 
 
-  # # Disabled for now since we mismatch our versions. See flake.nix for details.
-  # home.enableNixpkgsReleaseCheck = false;
   #---------------------------------------------------------------------
   # Packages
   #---------------------------------------------------------------------
+
+  fonts.fontconfig.enable = lib.mkIf isLinux true;
+
   home.packages = [
-    inputs.hunk.packages.${pkgs.stdenv.hostPlatform.system}.hunk
+    pkgs.tree
+    pkgs.wget
+    pkgs.dig
+    pkgs.zsh
+    pkgs.unzip
+    pkgs.docker-compose
     pkgs.fzf
     pkgs.yubikey-manager
     pkgs.age
@@ -92,21 +97,26 @@ in {
     pkgs.gcc
     pkgs.starship
     pkgs.terraform
-    pkgs.ijq
-    pkgs.jq
-    pkgs.ansible
     pkgs.jujutsu
     pkgs.terraform-ls
     pkgs.jetbrains-mono
     pkgs.monaspace
     pkgs.nerd-fonts.symbols-only
     pkgs.awscli2
+    pkgs.lnav
+    pkgs.ijq
+    pkgs.jq
+    pkgs.ansible
+    pkgs.cargo
+    inputs.hunk.packages.${pkgs.stdenv.hostPlatform.system}.hunk
   ] ++ (if isLinux then [
+    pkgs.xclip
     pkgs.zed-editor
     pkgs.age
     pkgs.gnupg
     pkgs.pinentry-curses
   ] else []);
+
   #---------------------------------------------------------------------
   # Env vars and dotfiles
   #---------------------------------------------------------------------
@@ -140,7 +150,6 @@ in {
     configFile = {
       "jj/config.toml".text = builtins.readFile ./jj-config.toml;
       "jj/conf.d/personal.toml".text = builtins.readFile ./jj-personal.toml;
-      # "jj/conf.d/work.toml".text = builtins.readFile ./jj-work.toml;
       "zsh/functions.sh".text = builtins.readFile ./functions.sh;
       "zsh/aws-login-remaining.zsh".text = builtins.readFile ./aws-login-remaining.zsh;
       "starship.toml".text = builtins.readFile ./starship.toml;
@@ -169,14 +178,12 @@ in {
     package = if isDarwin then null else pkgs.zed-editor;
   };
 
-  fonts.fontconfig.enable = lib.mkIf isLinux true;
-
   # VCS - JJ
   programs.jujutsu = {
     enable = true;
-    # settings = {
-    # };
   };
+
+  # Email
   programs.thunderbird = {
     enable = lib.mkDefault true;
     profiles.default.isDefault = true;
@@ -187,7 +194,6 @@ in {
   accounts.email.accounts = lib.mapAttrs (_: account: account // {
     enable = !isWorkMachine;
   }) {
-    # TODO: Better password setup
     "conor@conormanning.com" = {
       primary = true;
       address = "conor@conormanning.com";
@@ -221,7 +227,7 @@ in {
       };
     };
   };
-
+  # Shell
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
