@@ -147,6 +147,7 @@ in {
       "starship.toml".text = builtins.readFile ./starship.toml;
       "zed/settings.json".text = builtins.readFile ./zed-settings.json;
       "zed/keymap.json".text = builtins.readFile ./zed-keymaps.json;
+      "hunk/config.toml".text = builtins.readFile ./hunk-config.toml;
     } // (if isDarwin then {
       # Rectangle.app. This has to be imported manually using the app.
       "rectangle/RectangleProConfig.json".text = builtins.readFile ./RectangleProConfig.json;
