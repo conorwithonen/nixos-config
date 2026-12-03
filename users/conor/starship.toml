@@ -10,7 +10,7 @@ $hostname\
 $localip\
 $directory\
 $vcs\
-$character"""
+\n$character"""
 
 right_format = """$python${custom.aws_session}$time"""
 
