@@ -29,6 +29,7 @@ let
     sshconfig = "vim ~/.ssh/config";
     list-hardware-keys = "ykman fido credentials list";
     get-age-from-yk = "age-plugin-yubikey --identity >> ~/.config/sops/age/keys.txt";
+    tf = "terraform";
 
   } // (if isLinux then {
     pbcopy = "xclip -selection clipboard";
