@@ -66,9 +66,9 @@ in
         };
         "org/gnome/desktop/background" = {
           picture-uri =
-            "file://${./wallpaper.jpg}";
+            "file://${./wallpaper.png}";
           picture-uri-dark =
-            "file://${./wallpaper.jpg}";
+            "file://${./wallpaper.png}";
           # picture-options = "zoom";
         };
         "org/gnome/desktop/input-sources" = {
