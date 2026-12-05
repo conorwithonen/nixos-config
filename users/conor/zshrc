@@ -24,4 +24,4 @@ ssh-keygen -t ed25519-sk -O resident -O no-touch-required -O application="ssh:$n
 
 # Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
 [ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2- | tr ' ' '\n')" scp sftp ssh;
-complete -C '${pkgs.awscli2}/bin/aws_completer' aws
+complete -C "$(which aws_completer)" aws
