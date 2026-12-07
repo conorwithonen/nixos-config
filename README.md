@@ -288,7 +288,14 @@ Remember to `git add` (or track in jj) the file, or the flake won't see it.
 | `age-plugin-yubikey: command not found` | The plugin isn't on `PATH` for sops |
 | No YubiKey found / smart card errors | `pcscd` isn't running (NixOS), or the key isn't plugged in |
 | `Custom unprotected non-TDES management keys are not supported` | Run `ykman piv access change-management-key -a TDES --protect` |
+
+## Work Machines
+1. No secrets ever.
+2. Work shell functions and aliases can be added at `~/.config/zsh/work.sh`. Nixos ensures the file exists, but does not write over an existing file.
+
 ## TODOs
 - [ ] Move as many of the homebrew packages to nix as possible
 - [ ] Add `homebrew.autoUpdate.cleanup = "zap";` once the package / app split is better
 - [ ] More credentials in sops
+- [ ] Have nix manage the existence of `work.sh` used above while still allowing for rewrites.
+

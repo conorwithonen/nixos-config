@@ -1,4 +1,5 @@
 WORKDIR="${XDG_CONFIG_HOME}/zsh"
+WORKSH="${WORKDIR}/work.sh"
 autoload -Uz +X bashcompinit && bashcompinit
 eval "$(starship init zsh)"
 
@@ -6,6 +7,11 @@ eval "$(starship init zsh)"
 # Legacy zshrch scripts
 source "${WORKDIR}/functions.sh"
 unset file;
+
+# Optional work scripts that I don't want to track in git
+if [ -f "$WORKSH" ]; then
+  source "$WORKSH"
+fi
 
 ssh-create-resident() {
 local name="$1"
