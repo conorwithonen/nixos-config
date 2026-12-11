@@ -159,6 +159,7 @@ in {
       "hunk/config.toml".text = builtins.readFile ./hunk-config.toml;
     } // (if isDarwin then {
       # Rectangle.app. This has to be imported manually using the app.
+      "rex/init.lua".text = builtins.readFile ./rex-init.lua;
       "rectangle/RectangleProConfig.json".text = builtins.readFile ./RectangleProConfig.json;
       "ghostty/config".text = builtins.readFile ./ghostty.darwin;
     } else {}) // (if isLinux then {
