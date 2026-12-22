@@ -134,6 +134,7 @@ in {
 
 
   home.sessionVariables = {
+    # All OS vars
     LANG = "en_US.UTF-8";
     LC_CTYPE = "en_US.UTF-8";
     LC_ALL = "en_US.UTF-8";
@@ -142,8 +143,12 @@ in {
     SSH_AUTH_SOCK = "$HOME/.bitwarden-ssh-agent.sock";
 
   } // (if isDarwin then {
+    # Darwin only vars
     # See: https://github.com/NixOS/nixpkgs/issues/390751
     DISPLAY = "nixpkgs-390751";
+  } else {}) // (if isLinux then {
+    # Linux only vars
+    XDG_DATA_DIRS = "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}";
   } else {});
 
   xdg = {

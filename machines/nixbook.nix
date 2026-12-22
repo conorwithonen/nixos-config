@@ -91,6 +91,7 @@
     pkgs.syncthing
     pkgs.rustc
     pkgs.clamav
+    pkgs.gtk3
     pkgs.mixxx
     pkgs.mpv
     pkgs.qbittorrent
