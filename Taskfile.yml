@@ -23,11 +23,11 @@ tasks:
     desc: Switch to new setup
     cmds:
       - nixos-rebuild switch --flake .#nixbook2
-  show_secrets:
+  secrets:show:
     desc: "Riskyyyy"
     cmds:
       - sops -d users/conor/secrets.enc.yaml
-  edit_secrets:
+  secrets:edit:
     desc: "Riskyyyy"
     cmds:
       - sops edit users/conor/secrets.enc.yaml
