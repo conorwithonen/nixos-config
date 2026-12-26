@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, inputs, currentSystemUsername, ... }:
 
 {
   imports =
@@ -103,6 +103,12 @@
     pkgs.vlc
     pkgs.bitwarden-desktop
   ];
+
+  home-manager.users.${currentSystemUsername}.xdg = {
+    systemDirs.data = [
+      "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    ];
+  };
 
   system.stateVersion = "25.05"; # Did you read the comment?
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

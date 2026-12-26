@@ -148,7 +148,6 @@ in {
     DISPLAY = "nixpkgs-390751";
   } else {}) // (if isLinux then {
     # Linux only vars
-    XDG_DATA_DIRS = "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}";
   } else {});
 
   xdg = {
