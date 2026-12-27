@@ -13,10 +13,6 @@ function downloads() {
   find ~/Downloads -maxdepth 1 -type f -mtime 0 | xargs ls -la
 }
 
-function dots() {
- cd $DOTFILES
-}
-
 # Check expiration of certificate
 function check-cert() {
   local DOMAIN=$1
